@@ -36,9 +36,49 @@
 
 보정변수는 DAG로 정하였다. 노출과 결과의 공통 원인인 변수를 보정하고 매개 후보는 보정하지 않았으며, 후문 기준 검사에서 8개가 모든 후문 경로를 막고 하나라도 빼면 막지 못함을 노트북에서 확인하였다.
 
-(DAG 그림: 붙여 주신 mermaid 블록 그대로)
+```mermaid
+flowchart LR
+  skip["아침 결식"]
+  obese["비만(BMI 25 이상)"]
+  age["나이"]
+  sex["성별"]
+  educ["교육수준"]
+  incm["소득"]
+  area["거주지역"]
+  smoke["현재흡연"]
+  drink["월간음주"]
+  pa["신체활동(유산소)"]
+  nday["야식·간식 섭취"]
+  nen["총에너지 섭취"]
+  age --> skip
+  age --> obese
+  sex --> skip
+  sex --> obese
+  educ --> skip
+  educ --> obese
+  incm --> skip
+  incm --> obese
+  area --> skip
+  area --> obese
+  smoke --> skip
+  smoke --> obese
+  drink --> skip
+  drink --> obese
+  pa --> skip
+  pa --> obese
+  skip --> nday
+  nday --> obese
+  skip --> nen
+  nen --> obese
+  skip --> obese
+  style skip fill:#dbeafe,stroke:#2563eb
+  style obese fill:#fee2e2,stroke:#dc2626
+  style nday stroke-dasharray: 5 5
+  style nen stroke-dasharray: 5 5
+```
 
-그림 DAG. 점선 테두리는 매개 후보이다. 체중 조절 노력은 비만의 결과일 수 있고 정의표에 없는 변수라 그림에 넣지 않았다. 출처: `code/11_regression.ipynb` 부록 A.
+그림 DAG. 점선 테두리는 매개 후보이다. 체중 조절 노력은 비만의 결과일 수 있고 정의표에 없는 변수라 그림에 넣지 않았다.
+출처: `code/11_regression.ipynb` 부록 A.
 
 ### 결과
 **대상자 특성 (Table 1).** 분석 대상 5,749명 중 결식군은 1,686명, 비결식군은 4,063명(비가중)이며, 가중 결식 비율은 34.9%였다. 결식군은 비결식군보다 나이가 적었고(가중 평균 39.4세 대 55.4세) 대졸 이상(74.3% 대 47.1%), 현재흡연(21.5% 대 12.6%), 월 1회 이상 음주(65.3% 대 51.2%)의 비율이 높았다. 비만 비율은 결식군 39.1%, 비결식군 37.0%였다. 주 분석 대상 5,272명(결식군 1,579명, 비결식군 3,693명)에서는 비만 비율이 결식군 39.5%, 비결식군 37.0%였다.
