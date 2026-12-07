@@ -341,9 +341,6 @@ S2에서 주 5–7회 대비 OR은 주 3–4회 1.55, 주 1–2회 1.44, 주 0�
 ## 참고문헌
 
 1. 질병관리청. 국민건강영양조사 제9기(2022–2024) 원시자료 이용지침서.
-2. Barros AJD, Hirakata VN. Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio. BMC Med Res Methodol. 2003;3:21.
-3. Zou G. A modified Poisson regression approach to prospective studies with binary data. Am J Epidemiol. 2004;159(7):702–706.
-4. Wicherski J, Schlesinger S, Fischer F. Association between breakfast skipping and body weight: a systematic review and meta-analysis of observational longitudinal studies. Nutrients. 2021;13(1):272. doi:10.3390/nu13010272
 
 ---
 
